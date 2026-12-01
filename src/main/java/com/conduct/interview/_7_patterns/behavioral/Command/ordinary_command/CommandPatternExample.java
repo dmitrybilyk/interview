@@ -1,4 +1,4 @@
-package com.conduct.interview._7_patterns.behavioral.command.ordinary_command;
+package com.conduct.interview._7_patterns.behavioral.Command.ordinary_command;
 
 import lombok.AllArgsConstructor;
 import lombok.Setter;
