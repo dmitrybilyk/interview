@@ -1026,14 +1026,21 @@ def poll_loop() -> None:
             logged_zones = ["all"] if broadcast else hit_zones
             append_alert_log(msg["text"], logged_zones)
 
+            quiet = is_quiet_hours()
             subs = load_subs()
             for chat_id, sub in subs.items():
                 zone = sub.get("zone")
                 if not zone:
                     continue
                 if broadcast:
+                    # вночі з конкретним районом — не турбуємо загальними тривогами
+                    if quiet and zone != "all":
+                        continue
                     send(int(chat_id), f"{broadcast_prefix(msg['text'])} {msg['text']}")
                 elif "all" in hit_zones or zone == "all" or zone in hit_zones:
+                    # вночі — тільки якщо повідомлення конкретно по районy юзера
+                    if quiet and "all" in hit_zones and zone != "all" and zone not in hit_zones:
+                        continue
                     zone_name = ZONES.get(zone, {}).get("name", zone)
                     send(int(chat_id), f"⚠️ {zone_name}\n\n{msg['text']}")
 
