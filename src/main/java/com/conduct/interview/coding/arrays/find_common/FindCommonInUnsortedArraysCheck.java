@@ -13,20 +13,20 @@ public class FindCommonInUnsortedArraysCheck {
     }
 
     private static List<Integer> findCommonInUnSorted(int[] array1, int[] array2) {
-        Set<Integer> common = new HashSet<>();
-        List<Integer> result = new ArrayList<>();
+        List<Integer> commonElements = new ArrayList<>();
+        Set<Integer> commonSet = new HashSet<>();
 
-        for (int i : array1) {
-            common.add(i);
+        for (int item : array1) {
+            commonSet.add(item);
         }
 
-        for (int i : array2) {
-            if (common.contains(i)) {
-                result.add(i);
-                common.remove(i);
+        for (int item : array2) {
+            if (commonSet.contains(item)) {
+                commonElements.add(item);
+                commonSet.remove(item);
             }
         }
 
-        return result;
+        return commonElements;
     }
 }

@@ -9,31 +9,32 @@ public class AreArraysRotationsCheck {
     }
 
     private static boolean areArraysRotations(int[] array1, int[] array2) {
-        if (array1.length != array2.length) {
-            return false;
-        }
-        if (array1.length == 0) {
-            return false;
-        }
+       if (array1.length != array2.length) {
+           return false;
+       }
+       if (array1.length == 0) {
+           return false;
+       }
 
-        int shift = -1;
+       int shift = -1;
 
-        for (int i = 0; i < array1.length; i++) {
-            if (array1[0] == array2[i]) {
-                shift = i;
-            }
-        }
+       for (int i = 0; i < array2.length; i++) {
+           if (array2[i] == array1[0]) {
+               shift = i;
+               break;
+           }
+       }
 
-        if (shift == -1) {
-            return false;
-        }
+       if (shift == -1) {
+           return false;
+       }
 
-        for (int i = 0; i < array1.length; i++) {
-            if (array1[i] != array2[(shift + i) % array1.length]) {
-                return false;
-            }
-        }
-        return true;
+       for (int i = 0; i < array2.length; i++) {
+           if (array1[i] != array2[(i + shift) % array2.length]) {
+               return false;
+           }
+       }
+       return true;
     }
 
 

@@ -12,9 +12,8 @@ public class CommonElementsInSortedArraysCheck {
 
     private static List<Integer> findCommonInSorted(int[] array1, int[] array2) {
         List<Integer> commonElements = new ArrayList<>();
+        int p1 = 0, p2 = 0;
 
-        int p1 = 0;
-        int p2 = 0;
         while (p1 < array1.length && p2 < array2.length) {
             if (array1[p1] == array2[p2]) {
                 commonElements.add(array1[p1]);
@@ -26,7 +25,6 @@ public class CommonElementsInSortedArraysCheck {
                 p2++;
             }
         }
-
         return commonElements;
     }
 

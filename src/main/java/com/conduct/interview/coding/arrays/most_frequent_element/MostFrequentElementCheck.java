@@ -10,18 +10,18 @@ public class MostFrequentElementCheck {
     }
 
     private static int mostFrequentElement(int[] array) {
-        Map<Integer, Integer> map = new HashMap<>();
-
-        int maxCount = 0;
+        Map<Integer, Integer> frequencyMap = new HashMap<>();
         int mostFrequent = -1;
-        for (int i = 0; i < array.length - 1; i++) {
-            int count = map.compute(array[i], (key, value) -> value == null ? 1 : value + 1);
+        int maxCount = -1;
+
+        for (int item : array) {
+            int count = frequencyMap.compute(item, (mapKey, mapValue) ->
+                    mapValue == null ? 1: mapValue + 1);
             if (count > maxCount) {
                 maxCount = count;
-                mostFrequent = array[i];
+                mostFrequent = item;
             }
         }
-
         return mostFrequent;
     }
 }
