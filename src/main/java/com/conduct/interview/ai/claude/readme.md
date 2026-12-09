@@ -40,6 +40,7 @@ Check the environment is actually working before you sit down to a lesson:
 | `_17_deployment_and_versioning` | No script — which platform to run on (usually decided by the customer's existing cloud), and pinning a model version instead of a moving alias so an upstream change can't silently hit production |
 | `_18_comparing_platforms` | No script — backing up the `_17` platform choice with real latency/compliance/cost numbers so it survives a procurement review, not just "it's what I picked" |
 | `_19_trust_boundaries` | No script — when you wire several Claude pieces together (API → Claude Code task → MCP server), treat every connection point as a place identity/secrets/untrusted input can leak through, and scope each piece to least privilege. Also has `takeaways.md` — the fast-recall summary + glossary for the whole `_13`–`_19` arc |
+| `_22_rag_from_scratch` | RAG on a real document: chunk the study notes, rank chunks with BM25, answer with citations, and refuse out-of-domain questions (score threshold + prompt rule) |
 
 Every lesson folder is self-contained: the script(s) to run, a `README.md`
 (what it demonstrates + the exact run command), and `claude_discussions.md`
