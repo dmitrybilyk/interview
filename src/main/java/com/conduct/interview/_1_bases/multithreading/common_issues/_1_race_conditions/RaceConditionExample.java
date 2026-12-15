@@ -8,7 +8,8 @@ class Counter {
 //    private int count = 0;
 
 //    First way to fix is `syncrhonized` keword
-    public synchronized void increment() {
+    public void increment() {
+//    public synchronized void increment() {
         count.incrementAndGet(); // This is atomic and can not cause race conditions
 //        count++; // This is not atomic and can cause race conditions
     }

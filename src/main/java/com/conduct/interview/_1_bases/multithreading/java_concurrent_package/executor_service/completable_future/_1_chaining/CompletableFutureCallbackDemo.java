@@ -1,4 +1,4 @@
-package com.conduct.interview._1_bases.multithreading.java_concurrent_package.executor_service.completable_future;
+package com.conduct.interview._1_bases.multithreading.java_concurrent_package.executor_service.completable_future._1_chaining;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;

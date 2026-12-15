@@ -2,12 +2,15 @@
 Topic:
 
 1. Multithreading: 
-    - Future
-    - CompletableFuture
+    - ~~Future~~
+    - ~~CompletableFuture~~
+    - Virtual Threads (Project Loom)
 
 2. System Design.
 
 3. Sql Database performance.
 
 4. Microservices patterns.
+5. JVM memory
+6. 
 

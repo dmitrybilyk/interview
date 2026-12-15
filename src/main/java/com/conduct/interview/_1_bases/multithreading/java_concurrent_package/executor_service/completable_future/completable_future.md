@@ -1,37 +1,46 @@
-A more powerful `Future`: instead of blocking on `get()`, you chain steps that run automatically
-once the previous one completes (`thenApply`, `thenAccept`...), and you can combine results from
-several async calls or handle their exceptions (`exceptionally`) without blocking a thread to wait.
+`CompletableFuture` is a `Future` you can build a pipeline on: instead of blocking on `get()`,
+you say what should happen **when the result is ready**.
 
-### Not blocking: callbacks instead of get()
-`Future` gives you exactly one way to get the result: call `get()` and block until it's ready.
-`CompletableFuture` adds a second option: attach a callback (`thenAccept`, etc.) that runs
-automatically, on whatever thread finishes the work, whenever it's ready - your own thread never
-stops to wait, it just keeps going to its next line immediately. See `CompletableFutureCallbackDemo`:
-the timestamps show `main` reaching its own next lines instantly, while the callback fires ~2s
-later on a pool thread, after `main` already moved on. Use this when you don't need the result
-right there in your current method; use `join()`/`get()` (like `CompletableFutureParallelDemo`
-does) when you do need it synchronously, e.g. to print a combined result next.
+```java
+CompletableFuture.supplyAsync(() -> loadUser(id), executor) // run in the background
+        .thenApply(user -> user.getEmail())                 // transform the result
+        .exceptionally(ex -> "unknown")                     // fallback if something failed
+        .thenAccept(email -> System.out.println(email));    // use the result
+```
 
-### Exceptions: handled inline, not just at a blocking checkpoint
-With `Future`, the only place you can react to a failure is at `get()`, wrapped in try/catch -
-and if you never call `get()`, you never find out it failed (see `future.md`). With
-`CompletableFuture`, the "what to do if this fails" step can be part of the chain itself:
+### 1. Chaining
+- `supplyAsync` - start a task that returns a value (`runAsync` - no value)
+- `thenApply` - transform the result (like `map`)
+- `thenAccept` - consume the result, return nothing
 
-- `exceptionally(ex -> fallback)` - only runs on failure, supplies a fallback value, and the
-  rest of the chain (`thenApply`, `thenAccept`...) keeps running with it instead of just dying
-- `handle((result, ex) -> ...)` - runs on EITHER outcome, one place, check `ex != null` to tell
-  which happened
+### 2. Combining two futures
+- `thenCompose` - the second call **depends on** the first (like `flatMap`): find user -> find their orders
+- `thenCombine` - the calls are **independent**, run in parallel, then merge: price + delivery
 
-Neither of these blocks anything - the recovery is just another chain step, not a separate
-try/catch around a blocking call. See `CompletableFutureExceptionDemo`. (If you skip both and
-just call `get()`/`join()` on a failed chain, you get the same `ExecutionException`/
-`CompletionException`-wrapped-cause behavior as plain `Future`.)
+### 3. Many futures
+- `allOf` - wait for all. Returns `Void`, so take each result with `join()` afterwards
+- `anyOf` - the first one to complete wins
 
-### Gotcha: it can get silently killed in a short-lived program
-`supplyAsync()` with no explicit executor runs on `ForkJoinPool.commonPool()`, whose worker
-threads are **daemon threads** (see `daemon_threads`). If nothing else keeps the JVM alive (e.g.
-in a plain `main()` demo, not a long-running server), the JVM can exit the instant `main()`
-returns - even mid-task - and the async work is abandoned with no error, no log, nothing. That's
-why `CompletableFutureDemo` ends with a `Thread.sleep(...)`: without it, `"Final result"` never
-prints. In a real server app this isn't an issue, since the app never returns from `main` while
-serving requests - but any short-lived program (CLI tool, batch job) needs something to block on.
+### 4. Exceptions
+A failure skips the next `thenApply`/`thenAccept` steps until something handles it:
+- `exceptionally(ex -> fallback)` - runs only on failure
+- `handle((result, ex) -> ...)` - runs always, on success or failure
+
+### 5. Which thread runs it
+- By default: the shared `ForkJoinPool.commonPool()`. Its threads are daemon, so they don't keep the JVM alive.
+- For blocking work (DB, HTTP) pass your own executor: `supplyAsync(task, executor)`.
+
+### Common questions
+- **`Future` vs `CompletableFuture`?** `Future` can only block on `get()`. `CompletableFuture` adds
+  callbacks, combining and error handling.
+- **`get()` vs `join()`?** Both block. `get()` throws checked exceptions (`ExecutionException`),
+  `join()` throws unchecked `CompletionException`.
+
+### Examples
+| Folder | Demo |
+|---|---|
+| `_1_chaining` | `CompletableFutureDemo`, `CompletableFutureCallbackDemo` |
+| `_2_combining` | `ThenComposeDemo`, `ThenCombineDemo` |
+| `_3_many_futures` | `CompletableFutureParallelDemo` (`allOf`), `AnyOfDemo` |
+| `_4_exceptions` | `CompletableFutureExceptionDemo` |
+| `_5_executor` | `CustomExecutorDemo` |

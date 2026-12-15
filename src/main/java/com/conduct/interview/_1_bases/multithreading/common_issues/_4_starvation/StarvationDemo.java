@@ -9,7 +9,7 @@ public class StarvationDemo {
 
         // 2. The "Rabbits" - Highest priority
         // We create several to ensure they keep the CPU busy
-        for (int i = 1; i <= 5; i++) {
+        for (int i = 1; i <= 10; i++) {
             Thread rabbit = new Thread(() -> runTask("RABBIT (High Priority)"), "Rabbit-Thread-" + i);
             rabbit.setPriority(Thread.MAX_PRIORITY);
             rabbit.start();
