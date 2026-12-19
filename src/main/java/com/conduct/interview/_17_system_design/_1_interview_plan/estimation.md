@@ -3,7 +3,8 @@
 Roughly calculate how much traffic and data the system will have. The numbers decide the design: 10 reads
 per second - one DB is enough, 10 000 - you need a cache.
 
-You need the **order of magnitude**, not the exact number. Round everything.
+Exact numbers don't matter, only the **size**: is it about 10, 1 000 or 100 000 per second?
+So round boldly: 86 400 seconds becomes 100 000, 3.7 million becomes 4 million.
 
 ### Numbers to remember
 - 1 day = 86 400 s, round to **100 000 s**
