@@ -13,4 +13,5 @@ Topic:
 4. Microservices patterns.
 5. ~~JVM memory~~
 6. Native and GraalVM.
+7. java 8 - reduce, compute, grouping etc. 
 
