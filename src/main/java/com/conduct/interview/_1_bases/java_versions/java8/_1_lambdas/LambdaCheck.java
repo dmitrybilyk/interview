@@ -10,7 +10,7 @@ public class LambdaCheck {
 class SomeObject1 {
     SomeObject someObject = new SomeObject();
     void caller(String s) {
-        MySupplier<String, String> supplier = someObject::toUpperCase3;
+        MySupplier<String, String> supplier = String::new;
 
         supplier.doSomething("my result");
     }
@@ -30,5 +30,5 @@ class LambdaCheck2 {
 
 
 interface MySupplier<T, S> {
-    abstract S doSomething(T t);
+    S doSomething(T t);
 }

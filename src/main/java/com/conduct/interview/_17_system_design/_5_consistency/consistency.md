@@ -6,6 +6,15 @@ When data is stored on several servers: does everyone see the latest value?
 Sometimes servers lose connection to each other (a **partition**). You can't prevent it, so you choose
 what happens meanwhile:
 
+> Here "partition" means a **network partition**: the network splits the cluster into groups that can't
+> reach each other, but every server is still running. It's the **P** in CAP. It is **not** a data
+> partition (a shard), which uses the same word.
+> ```
+> [ node A ]  --X--  [ node B ]     both are alive and get requests, but can't sync
+> ```
+> If B accepts a write, A doesn't see it. So A must either refuse to answer (CP) or answer with possibly
+> old data (AP).
+
 | Choice | During a partition | Use for | Examples |
 |---|---|---|---|
 | **CP** - consistency | returns an error rather than old data | payments, bookings | etcd, ZooKeeper |
