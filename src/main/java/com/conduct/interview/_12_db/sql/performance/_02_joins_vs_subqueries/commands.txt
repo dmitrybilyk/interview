@@ -1,0 +1,21 @@
+# Ready-to-use commands for _02_joins_vs_subqueries. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# "customers who bought a book in the last 30 days": IN vs EXISTS vs JOIN
+./run.sh _02_joins_vs_subqueries/01_in_exists_join.sql
+
+# "customers who never ordered": NOT IN vs NOT EXISTS vs LEFT JOIN ... IS NULL
+./run.sh _02_joins_vs_subqueries/02_not_in_trap.sql
+
+# a correlated subquery in SELECT vs JOIN + GROUP BY vs LATERAL
+./run.sh _02_joins_vs_subqueries/03_correlated_subquery.sql
+
+# top-N per group: "the latest order of every customer"
+./run.sh _02_joins_vs_subqueries/04_top_n_per_group.sql
+
+# CTE (WITH ...): since Postgres 12 a CTE used once is INLINED, like a subquery.
+./run.sh _02_joins_vs_subqueries/05_cte_materialized.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

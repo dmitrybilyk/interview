@@ -1,0 +1,21 @@
+# Ready-to-use commands for _01_indexes. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# the #1 problem, a missing index. Also: Postgres does NOT index foreign keys by itself.
+./run.sh _01_indexes/01_missing_index.sql
+
+# composite index: the ORDER of columns matters
+./run.sh _01_indexes/02_composite_index_order.sql
+
+# "I have an index but Postgres doesn't use it". The usual reasons.
+./run.sh _01_indexes/03_index_not_used.sql
+
+# smarter indexes: covering (Index Only Scan), partial, BRIN
+./run.sh _01_indexes/04_covering_partial_brin.sql
+
+# indexes are not free. Every INSERT/UPDATE/DELETE updates every index.
+./run.sh _01_indexes/05_index_cost_on_writes.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

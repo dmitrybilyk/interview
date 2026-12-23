@@ -1,0 +1,44 @@
+# Postgres lab for performance tuning.
+#   start:   docker compose up -d          (first start generates ~8M rows: 1-3 min, watch: docker compose logs -f)
+#   psql:    docker compose exec db psql -U perf -d shop
+#   run:     ./run.sh _01_indexes/01_missing_index.sql
+#   reset:   docker compose down -v && docker compose up -d     (deletes data, regenerates it)
+# Port 5433 so it doesn't clash with another Postgres on 5432.
+services:
+  db:
+    image: postgres:17
+    container_name: pg-perf
+    environment:
+      POSTGRES_USER: perf
+      POSTGRES_PASSWORD: perf
+      POSTGRES_DB: shop
+    ports:
+      - "5433:5432"
+    shm_size: 512mb
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements   # records stats of every query
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - track_io_timing=on                            # shows I/O time in EXPLAIN (ANALYZE, BUFFERS)
+      - -c
+      - shared_buffers=256MB                          # Postgres' own cache (default 128MB)
+      - -c
+      - work_mem=4MB                                  # memory per sort/hash; the default, on purpose (topic 05)
+      - -c
+      - log_min_duration_statement=1000               # "slow query log": queries > 1 s go to docker logs
+      - -c
+      - jit=off                                       # JIT adds noise to timings of analytical queries
+    volumes:
+      - pg-perf-data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro         # runs once, on an empty volume
+      - ./:/work:ro                                   # lesson files, for: psql -f /work/...
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perf -d shop"]
+      interval: 5s
+      retries: 60
+
+volumes:
+  pg-perf-data:

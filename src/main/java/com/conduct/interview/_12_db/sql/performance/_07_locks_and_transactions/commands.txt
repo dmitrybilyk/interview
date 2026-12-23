@@ -1,0 +1,19 @@
+# Ready-to-use commands for _07_locks_and_transactions. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# all lock scenarios (several sessions in parallel)
+./_07_locks_and_transactions/lock_demo.sh
+
+./_07_locks_and_transactions/lock_demo.sh 1
+./_07_locks_and_transactions/lock_demo.sh 2
+./_07_locks_and_transactions/lock_demo.sh 3
+./_07_locks_and_transactions/lock_demo.sh 4
+#   1 = row lock wait, 2 = ALTER TABLE blocks everyone, 3 = SKIP LOCKED queue, 4 = idle transaction blocks VACUUM
+
+# deadlock by hand: open two terminals, start psql in each, then paste the steps of
+# deadlock_session_a.sql / deadlock_session_b.sql in the order of the step numbers
+docker compose exec db psql -U perf -d shop
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

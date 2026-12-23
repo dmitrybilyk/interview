@@ -1,0 +1,12 @@
+# Ready-to-use commands for _06_statistics_and_vacuum. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# the planner decides by STATISTICS (row counts, value distribution). Stale stats -> bad plans
+./run.sh _06_statistics_and_vacuum/01_stale_statistics.sql
+
+# MVCC: an UPDATE writes a NEW row version, the old one stays as a "dead tuple" until VACUUM.
+./run.sh _06_statistics_and_vacuum/02_bloat_and_vacuum.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

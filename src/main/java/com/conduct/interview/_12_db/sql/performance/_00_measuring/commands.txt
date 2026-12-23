@@ -1,0 +1,21 @@
+# Ready-to-use commands for _00_measuring. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# how to measure a query
+./run.sh _00_measuring/01_explain_basics.sql
+
+# the three join algorithms. The planner picks one by the estimated row counts.
+./run.sh _00_measuring/02_join_types.sql
+
+# find the slowest queries of the whole DB (like an APM, but inside Postgres)
+./run.sh _00_measuring/03_pg_stat_statements.sql
+
+# "the app is slow RIGHT NOW": what is running, what is waiting, who is blocking whom
+./run.sh _00_measuring/04_whats_running_now.sql
+
+# back to the starting point: drop every index the lessons created (PK / unique constraints stay)
+./run.sh _00_measuring/05_reset_indexes.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

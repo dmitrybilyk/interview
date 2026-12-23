@@ -1,0 +1,12 @@
+# Ready-to-use commands for _08_batch_writes. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# bulk loading inside Postgres: COPY is the fastest way to load many rows
+./run.sh _08_batch_writes/01_copy_vs_insert.sql
+
+# Batch inserts from Java: run BatchInsertDemo.main() in the IDE, or:
+./run-java.sh BatchInsertDemo
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

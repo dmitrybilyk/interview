@@ -1,0 +1,9 @@
+# Ready-to-use commands for _03_n_plus_1. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# N+1 from Java: run NPlusOneDemo.main() in the IDE, or:
+./run-java.sh NPlusOneDemo
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

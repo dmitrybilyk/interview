@@ -1,0 +1,15 @@
+# Ready-to-use commands for _05_aggregation_and_memory. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# work_mem: memory for EACH sort / hash in a query. Too small -> spills to disk files
+./run.sh _05_aggregation_and_memory/01_work_mem_spill.sql
+
+# count(*) on a big table is ALWAYS a full scan in Postgres (MVCC: each row visibility must be checked)
+./run.sh _05_aggregation_and_memory/02_counting.sql
+
+# a dashboard query that is heavy by nature: precompute it
+./run.sh _05_aggregation_and_memory/03_materialized_view.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop

@@ -1,0 +1,12 @@
+# Ready-to-use commands for _04_pagination. Copy a line into a terminal.
+# First go to the lab folder (run.sh lives there):
+cd /home/dmytro/dev/projects/interview/src/main/java/com/conduct/interview/_12_db/sql/performance
+
+# OFFSET pagination gets slower with every page. Keyset ("seek") pagination does not.
+./run.sh _04_pagination/01_offset_vs_keyset.sql
+
+# the ORDER BY ... LIMIT trap: an index that matches ORDER BY but not WHERE
+./run.sh _04_pagination/02_order_by_limit_trap.sql
+
+# open psql to experiment yourself
+docker compose exec db psql -U perf -d shop
