@@ -1,0 +1,27 @@
+@startuml
+actor User
+participant "Server A" as A
+participant "Server B\n(replica)" as B
+
+== Bank transfer: Else -> Consistency ==
+User -> A : pay 50
+A -> B : copy balance=50
+B --> A : saved
+A --> User : OK (slower, e.g. 100 ms)
+note right of B : A and B match
+
+== Instagram like: Else -> Latency ==
+User -> A : like
+A --> User : OK (fast, e.g. 5 ms)
+A ->> B : copy likes=101 (later)
+note right of B : shows 100 for a moment
+
+== Link is cut: Partition ==
+User -> A : pay 50
+A -x B : can't reach B
+alt Consistency (bank)
+  A --> User : Error, try again later
+else Availability (likes)
+  A --> User : OK, sync B when link is back
+end
+@enduml
