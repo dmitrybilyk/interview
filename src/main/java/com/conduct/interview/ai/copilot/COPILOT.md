@@ -204,12 +204,12 @@ Payments module: обробляє транзакції через Stripe SDK.
 У цьому репо `.github/instructions/` ще не створено (зараз є тільки `copilot-instructions.md` + `prompts/*.prompt.md`). Ось як виглядали б конкретні файли під реальну структуру `src/main/java/com/conduct/interview/`:
 
 ```markdown
-File: .github/instructions/leetcode.instructions.md
+File: .github/instructions/coding.instructions.md
 ---
-applyTo: "src/main/java/com/conduct/interview/coding/leetcode/**"
+applyTo: "src/main/java/com/conduct/interview/_25_coding/**"
 ---
-LeetCode розв'язки. Структура: `_<N>_<категорія>/<задача>/<Задача><Варіант>.java`
-(наприклад `_1_arrays_and_hashing/two_sum/TwoSumHashMapIndicesCheck2.java`).
+Coding-задачі. Структура: `_<N>_<тема>/<задача>/<Задача><Варіант>.java`
+(наприклад `_5_hashing/two_sum/TwoSumHashMapIndicesCheck.java`).
 
 - Кожен файл — окремий варіант розв'язку з `main()`, що друкує результат на тестовому вході.
 - Classic підходи для масивів/хешингу: HashMap one-pass, two-pointer на сортованому масиві, bucket sort для top-K.

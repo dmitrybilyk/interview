@@ -29,3 +29,84 @@ level 2: `testing-context.xml` wires a real `OrderService` against an
 `InMemoryOrderRepository` bean - no mocks, but also no full Boot
 context. `PlainUnitTestExample` next to it uses level 1: no Spring
 import anywhere except the class under test itself.
+
+## Interview questions
+
+**Test pyramid:** many unit tests, fewer integration tests, very few end-to-end tests.
+The higher the level, the slower and more fragile the test.
+
+### Mock vs spy vs stub
+
+| | What it is | Not configured method |
+|---|---|---|
+| Mock | Fully fake object | Returns `null` / `0` / `false` / empty collection |
+| Spy | Wrapper around a **real** object | Calls the real code |
+| Stub | A fake that only returns prepared answers | - |
+
+With a spy use `doReturn(x).when(spy).method()`: `when(spy.method())` would call the real method.
+A need for many spies usually means the class does too much.
+
+### Annotations
+
+| Annotation | Spring context | Use |
+|---|---|---|
+| `@Mock` + `@InjectMocks` with `@ExtendWith(MockitoExtension.class)` | no | Unit test |
+| `@MockBean` | yes | Replaces a bean in the context. Deprecated since Boot 3.4 in favour of `@MockitoBean` |
+| `@WebMvcTest(UserController.class)` | web layer only | Controller: mapping, validation, JSON, status codes. Services must be mocked |
+| `@DataJpaTest` | JPA only | Repositories and queries. Rolls back after each test |
+| `@SpringBootTest` | everything | Full integration test |
+
+### Unit test example
+
+```java
+@ExtendWith(MockitoExtension.class)
+class OrderServiceTest {
+    @Mock OrderRepository repository;
+    @InjectMocks OrderService service;
+
+    @Test
+    void throwsWhenOrderDoesNotExist() {
+        when(repository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(OrderNotFoundException.class, () -> service.cancel(1L));
+
+        verify(repository, never()).save(any());
+    }
+}
+```
+
+If one argument uses a matcher (`any()`), all of them must: `verify(repo).save(eq(1L), any())`.
+`ArgumentCaptor` lets you check what exactly was passed to a mock.
+
+### Controller test example
+
+```java
+@WebMvcTest(UserController.class)
+class UserControllerTest {
+    @Autowired MockMvc mvc;
+    @MockBean UserService service;
+
+    @Test
+    void returns404() throws Exception {
+        when(service.find(1L)).thenThrow(new UserNotFoundException());
+        mvc.perform(get("/users/1")).andExpect(status().isNotFound());
+    }
+}
+```
+
+This works if `UserNotFoundException` is mapped to 404 (`@ResponseStatus` or `@RestControllerAdvice`).
+
+### Frequent questions
+
+- **Testcontainers or H2?** Testcontainers starts the real PostgreSQL/Kafka in Docker, so the
+  SQL dialect, indexes and migrations are the same as in production. H2 is faster to start but can
+  hide bugs. In Boot 3.1+ `@ServiceConnection` sets the connection properties.
+- **`@DataJpaTest` replaces your DB** with an embedded one by default. For Testcontainers add
+  `@AutoConfigureTestDatabase(replace = NONE)`.
+- **Why are Spring tests slow?** The context is cached between tests, but every different set of
+  mocked beans or properties creates a new context. Keep the configuration the same.
+- **`@Transactional` on a test** rolls back at the end. It can hide lazy loading problems, and with
+  a real server (`RANDOM_PORT`) the request runs in another thread, so its changes are not rolled back.
+- **What to test?** Behaviour and edge cases, not getters or private methods. Coverage shows what is
+  untested, but does not prove that the tests are good.
+- **How to test time?** Inject `Clock` and use `Clock.fixed(...)`. For async code use Awaitility, not `Thread.sleep`.
