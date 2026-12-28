@@ -8,28 +8,30 @@ public class SearchRotatedArrayCheck {
     }
 
     private static int searchRotatedArray(int[] ints, int target) {
-        int lo = 0, hi = ints.length - 1;
+        int lo = 0, hi = ints.length -1;
 
-        while (lo <= hi) {
+        while(lo <= hi) {
             int mid = lo + (hi - lo) / 2;
 
             if (ints[mid] == target) {
                 return mid;
             }
-            if (ints[lo] <= ints[mid]) {
-                if (ints[lo] <= target && target <= ints[mid]) {
+
+            if (ints[lo] < ints[mid]) {
+                if (ints[lo] <= target && target < ints[mid]) {
                     hi = mid - 1;
                 } else {
                     lo = mid + 1;
                 }
             } else {
-                if (target >= ints[mid] && target <= ints[hi]) {
+                if (ints[mid] <= target && target < ints[hi]) {
                     lo = mid + 1;
                 } else {
                     hi = mid - 1;
                 }
             }
         }
+
         return -1;
     }
 }
