@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Shortener - Generator 2 (8083)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="shortener.generator.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="org.shortener.generator.GeneratorApplication" />
+    <option name="PROGRAM_PARAMETERS" value="--server.port=8083" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

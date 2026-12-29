@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Shortener - Gateway" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="shortener.gateway.main" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="org.shortener.gateway.GatewayApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

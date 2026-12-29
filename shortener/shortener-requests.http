@@ -1,0 +1,14 @@
+###
+POST http://localhost:8080/api/shorten
+Content-Type: application/json
+
+{
+  "url": "https://football.ua/"
+}
+
+<> 2026-12-29T204041.200.json
+
+###
+GET http://localhost:8080/api/3cec2b
+
+<> 2026-12-29T204125.200.html

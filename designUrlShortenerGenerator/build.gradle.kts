@@ -14,11 +14,10 @@ java {
     }
 }
 
-extra["springCloudVersion"] = "2024.0.0-M2"
+extra["springCloudVersion"] = "2024.0.1"
 
 repositories {
     mavenCentral()
-    maven("https://repo.spring.io/milestone") // ✅ needed for Spring Cloud 2024.x
 }
 
 

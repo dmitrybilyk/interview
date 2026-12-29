@@ -18,7 +18,7 @@ HTTPS, logging.
 |---|---|---|
 | Question | which **copy** of a service? | which **service**, and is the client allowed? |
 
-### CDN
+### CDN (Content Delivery Network)
 Servers around the world that keep copies of your files. A user in Tokyo gets an image from Tokyo, not from Frankfurt.
 
 - **Good for:** images, video, JS, CSS - everything that is the same for all users
