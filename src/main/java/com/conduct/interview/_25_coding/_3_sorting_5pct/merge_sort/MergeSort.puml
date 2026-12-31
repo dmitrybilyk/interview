@@ -1,0 +1,71 @@
+@startuml MergeSort
+
+title Merge Sort — [5, 1, 6, 2, 3, 4]
+
+legend top left
+  Phase 1 — DIVIDE: split in half recursively until single elements.
+  Phase 2 — MERGE:  merge pairs back in sorted order.
+endlegend
+
+rectangle "DIVIDE" {
+  rectangle "[5, 1, 6, 2, 3, 4]" as root
+
+  rectangle "[5, 1, 6]" as l1
+  rectangle "[2, 3, 4]" as r1
+
+  rectangle "[5]" as l2
+  rectangle "[1, 6]" as m2
+  rectangle "[2]" as r2
+  rectangle "[3, 4]" as rr2
+
+  rectangle "[1]" as l3
+  rectangle "[6]" as r3
+  rectangle "[3]" as l4
+  rectangle "[4]" as r4
+
+  root -down-> l1
+  root -down-> r1
+  l1 -down-> l2
+  l1 -down-> m2
+  r1 -down-> r2
+  r1 -down-> rr2
+  m2 -down-> l3
+  m2 -down-> r3
+  rr2 -down-> l4
+  rr2 -down-> r4
+}
+
+rectangle "MERGE" {
+  rectangle "merge [1] + [6]  →  [1, 6]" as m1
+  rectangle "merge [5] + [1,6]  →  [1, 5, 6]" as m2r
+  note right of m2r
+    compare 5 vs 1 → take 1
+    compare 5 vs 6 → take 5
+    take 6
+  end note
+
+  rectangle "merge [3] + [4]  →  [3, 4]" as m3
+  rectangle "merge [2] + [3,4]  →  [2, 3, 4]" as m4
+
+  rectangle "merge [1,5,6] + [2,3,4]  →  [1,2,3,4,5,6]" as final
+  note right of final
+    compare 1 vs 2 → take 1
+    compare 5 vs 2 → take 2
+    compare 5 vs 3 → take 3
+    compare 5 vs 4 → take 4
+    take 5, take 6
+  end note
+
+  m1 -down-> m2r
+  m3 -down-> m4
+  m2r -down-> final
+  m4 -down-> final
+}
+
+note bottom
+  Time: O(n log n) — always, no bad cases
+  Space: O(n) — needs extra array for merging
+  Stable: YES
+end note
+
+@enduml

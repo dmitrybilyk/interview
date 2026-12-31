@@ -1,0 +1,44 @@
+@startuml BubbleSort
+
+title Bubble Sort — [5, 1, 6, 2, 3]
+
+legend top left
+  Each pass bubbles the largest unsorted element to the right.
+  Inner loop bound shrinks by 1 after each outer iteration.
+endlegend
+
+rectangle "Pass 1  (i=0, j goes 0..3)" {
+  rectangle "j=0: [**5** **1** 6 2 3] → swap → [1 5 6 2 3]" as p1j0
+  rectangle "j=1: [1 **5** **6** 2 3] → ok  → [1 5 6 2 3]" as p1j1
+  rectangle "j=2: [1 5 **6** **2** 3] → swap → [1 5 2 6 3]" as p1j2
+  rectangle "j=3: [1 5 2 **6** **3**] → swap → [1 5 2 3 6]" as p1j3
+  p1j0 -down-> p1j1
+  p1j1 -down-> p1j2
+  p1j2 -down-> p1j3
+}
+
+rectangle "Pass 2  (i=1, j goes 0..2)" {
+  rectangle "j=0: [**1** **5** 2 3 6] → ok  → [1 5 2 3 6]" as p2j0
+  rectangle "j=1: [1 **5** **2** 3 6] → swap → [1 2 5 3 6]" as p2j1
+  rectangle "j=2: [1 2 **5** **3** 6] → swap → [1 2 3 5 6]" as p2j2
+  p2j0 -down-> p2j1
+  p2j1 -down-> p2j2
+}
+
+rectangle "Pass 3  (i=2, j goes 0..1)" {
+  rectangle "j=0: [**1** **2** 3 5 6] → ok" as p3j0
+  rectangle "j=1: [1 **2** **3** 5 6] → ok" as p3j1
+  p3j0 -down-> p3j1
+}
+
+rectangle "Pass 4  (i=3, j goes 0..0)" {
+  rectangle "j=0: [**1** **2** 3 5 6] → ok" as p4j0
+}
+
+note bottom
+  Result: [1, 2, 3, 5, 6]
+  Time: O(n²)  |  Space: O(1)
+  Stable: yes (swaps only when strictly greater)
+end note
+
+@enduml

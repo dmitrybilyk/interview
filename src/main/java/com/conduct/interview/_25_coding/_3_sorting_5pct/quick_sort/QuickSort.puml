@@ -1,0 +1,45 @@
+@startuml QuickSort
+
+title Quick Sort — [3, 6, 1, 5, 2, 4]
+
+legend top left
+  Pick a pivot (last element). Partition: smaller left, larger right.
+  Pivot lands in its FINAL position. Recurse on left and right.
+  Left/right are NOT sorted yet — just split around pivot.
+endlegend
+
+rectangle "Step 1 — partition whole array, pivot = 4" {
+  rectangle "[3, 6, 1, 5, 2,  4]" as s1a
+  rectangle "[3, 1, 2]  **4**  [6, 5]" as s1b
+  note right of s1b : 4 is final. Left unsorted. Right unsorted.
+  s1a -down-> s1b
+}
+
+rectangle "Step 2L — partition left [3, 1, 2], pivot = 2" {
+  rectangle "[1]  **2**  [3]" as s2l
+  note right of s2l : 2 is final. 1 and 3 are single elements — done.
+}
+
+rectangle "Step 2R — partition right [6, 5], pivot = 5" {
+  rectangle "[]  **5**  [6]" as s2r
+  note right of s2r : 5 is final. 6 is single element — done.
+}
+
+rectangle "Result" {
+  rectangle "[1, 2, 3, 4, 5, 6]" as result
+}
+
+s1b -down-> s2l
+s1b -down-> s2r
+s2l -down-> result
+s2r -down-> result
+
+note bottom
+  After Step 1: only 4 is in place. [3,1,2] and [6,5] still need sorting.
+  After Step 2: everything is in place.
+  Time: O(n log n) average, O(n²) worst (bad pivot every time)
+  Space: O(log n) — recursion stack, no extra array
+  Stable: NO
+end note
+
+@enduml
