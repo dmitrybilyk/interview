@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._4_arrays.merge_sorted_arrays_impl;
+package com.conduct.interview._25_coding._4_arrays_16pct.merge_sorted_arrays_impl;
 
 import java.util.Arrays;
 

@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._4_arrays.are_arrays_rotations;
+package com.conduct.interview._25_coding._4_arrays_16pct.are_arrays_rotations;
 
 public class AreArraysRotations {
     public static void main(String[] args) {
