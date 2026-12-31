@@ -1,37 +1,43 @@
 A data structure is a storage that is used to store and organize data.
-1. Linear data structures (elements are placed sequentially, elements
-have connections to other elements):
-- static (fixed memory size): array;
-- dynamic (size can be changed at runtime): stack, queue, LinkedList.
 
-2. None-linear data structures (it's not possible to traverse the 
-structure in single run): 
-- graph (nodes and edges which connect them) 
+1. Linear data structures (elements are placed sequentially):
+- static (fixed memory size): array
+- dynamic (size can be changed at runtime): stack, queue, LinkedList
+
+2. Non-linear data structures (can't traverse in a single run):
+- graph (nodes and edges which connect them)
 - tree
--- `binary tree` with at most 2 child nodes
--- `binary search tree` - left child has value smaller than parent node and
-right child has bigger value
--- `ternary tree` with at most 3 child nodes
--- `ternary search tree`
--- `b-tree` - binary or whatever tree with more complex keys of nodes
--- `red-black tree` - with black top node, balancing is guaranteed by the
-additional bit reserved for the color
+  -- `binary tree` with at most 2 child nodes
+  -- `binary search tree` — left child smaller, right child bigger
+  -- `ternary tree` with at most 3 child nodes
+  -- `b-tree` — multi-key nodes, used in DB indexes
+  -- `red-black tree` — self-balancing BST
 - hashing data structure
 
 ## Cost of operations in Java
 
-| Structure | Get / find | Add | Remove | Notes |
-|---|---|---|---|---|
-| `ArrayList` | by index O(1), by value O(n) | at the end O(1) amortized, in the middle O(n) | O(n), last element O(1) | Default list |
-| `LinkedList` | O(n) | at the ends O(1), in the middle O(n) | at the ends O(1), otherwise O(n) | Rarely the best choice |
-| `ArrayDeque` | first/last O(1), by value O(n) | at the ends O(1) amortized | at the ends O(1) | Default stack and queue, no `null` |
-| `HashMap` / `HashSet` | O(1) average, O(log n) worst* | O(1) average | O(1) average | No order |
-| `LinkedHashMap` | O(1) average | O(1) average | O(1) average | Insertion or access order (LRU cache) |
-| `TreeMap` / `TreeSet` | O(log n) | O(log n) | O(log n) | Sorted; `floorKey`, `ceilingKey` |
-| `PriorityQueue` | `peek` O(1), by value O(n) | O(log n) | `poll` O(log n), by value O(n) | Min-heap by default; iteration is not sorted |
+| Structure          | Get           | Add       | Remove      |
+|--------------------|---------------|-----------|-------------|
+| `ArrayList`        | O(1) idx      | O(1)† end | O(n)        |
+|                    | O(n) val      | O(n) mid  | last: O(1)  |
+| `LinkedList`       | O(n)          | O(1) ends | O(1) ends   |
+| `ArrayDeque`       | O(1) ends     | O(1)†     | O(1) ends   |
+|                    | O(n) val      |           |             |
+| `HashMap/HashSet`  | O(1) avg      | O(1) avg  | O(1) avg    |
+| `LinkedHashMap`    | O(1) avg      | O(1) avg  | O(1) avg    |
+| `TreeMap/TreeSet`  | O(log n)      | O(log n)  | O(log n)    |
+| `PriorityQueue`    | peek: O(1)    | O(log n)  | poll: O(log n)|
+|                    | val: O(n)     |           | val: O(n)   |
 
-\* Worst case is O(log n) when a full bucket has become a tree and the keys are `Comparable`.
+† = amortized.
+HashMap worst case O(log n) when bucket becomes a tree.
+LinkedHashMap keeps insertion or access order — use for LRU cache.
+PriorityQueue: peek = min element O(1); iteration is NOT sorted.
+TreeMap: also has floorKey(), ceilingKey() for range queries.
 
-**Which one to choose:** lookup by key -> `HashMap`; sorted keys or ranges -> `TreeMap`;
-always need the smallest/largest -> `PriorityQueue`; stack or queue -> `ArrayDeque`;
-everything else -> `ArrayList`.
+**Which to choose:**
+- Lookup by key → `HashMap`
+- Sorted keys or ranges → `TreeMap`
+- Always need the smallest/largest → `PriorityQueue`
+- Stack or queue → `ArrayDeque`
+- Everything else → `ArrayList`

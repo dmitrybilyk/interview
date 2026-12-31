@@ -5,7 +5,8 @@
 ## 1. Масиви і хешування
 
 ### LC 217 — Contains Duplicate · Easy
-**Ідея:** `HashSet.add()` повертає `false` якщо елемент вже є → дублікат знайдено. O(n) / O(n)
+**Ідея:** `HashSet.add()` повертає `false` якщо елемент вже є
+→ дублікат знайдено. O(n) / O(n)
 
 ```java
 public static boolean containsDuplicate(int[] nums) {
@@ -20,7 +21,8 @@ public static boolean containsDuplicate(int[] nums) {
 ---
 
 ### LC 1 — Two Sum · Easy
-**Ідея:** HashMap `значення → індекс`. Для кожного `x` шукаємо `complement = target − x` в мапі. O(n) / O(n)
+**Ідея:** HashMap `значення → індекс`. Для кожного `x` шукаємо
+`complement = target − x` в мапі. O(n) / O(n)
 
 ```java
 public static String twoSum(int[] ar, int target) {
@@ -52,7 +54,10 @@ public static String twoSumSorted(int[] ar, int target) {
 ---
 
 ### LC 238 — Product of Array Except Self · Medium
-**Ідея:** Два проходи без ділення. Прохід 1 (→): `result[i]` = добуток усього ЗЛІВА. Прохід 2 (←): домножуємо на suffix = добуток усього СПРАВА. O(n) / O(1)
+**Ідея:** Два проходи без ділення.
+Прохід 1 (→): `result[i]` = добуток усього ЗЛІВА.
+Прохід 2 (←): домножуємо на suffix = добуток усього СПРАВА.
+O(n) / O(1)
 
 ```
 nums:   [1,  2,  3,  4]
@@ -80,7 +85,9 @@ public static int[] productExceptSelf(int[] nums) {
 ---
 
 ### LC 347 — Top K Frequent Elements · Medium
-**Ідея:** Bucket sort: масив відер, де `bucket[f]` = список чисел з частотою `f`. Обходимо з кінця і беремо k штук. O(n) / O(n), краще ніж heap O(n log n)
+**Ідея:** Bucket sort: масив відер, де `bucket[f]` = список чисел
+з частотою `f`. Обходимо з кінця і беремо k штук.
+O(n) / O(n), краще ніж heap O(n log n)
 
 ```java
 public static int[] topKFrequent(int[] nums, int k) {
@@ -109,7 +116,8 @@ public static int[] topKFrequent(int[] nums, int k) {
 ## 2. Ковзне вікно
 
 ### LC 121 — Best Time to Buy and Sell Stock · Easy
-**Ідея:** Йдемо по цінах, пам'ятаємо мінімум зліва. Прибуток = `price − minPrice`. O(n) / O(1)
+**Ідея:** Йдемо по цінах, пам'ятаємо мінімум зліва.
+Прибуток = `price − minPrice`. O(n) / O(1)
 
 ```java
 public static int maxProfit(int[] prices) {
@@ -125,7 +133,8 @@ public static int maxProfit(int[] prices) {
 ---
 
 ### LC 3 — Longest Substring Without Repeating Characters · Medium
-**Ідея:** Вікно `[left..right]`. При повторному символі `left` стрибає одразу за попереднє входження. O(n) / O(n)
+**Ідея:** Вікно `[left..right]`. При повторному символі `left`
+стрибає одразу за попереднє входження. O(n) / O(n)
 
 ```java
 public static int lengthOfLongestSubstring(String s) {
@@ -147,7 +156,8 @@ public static int lengthOfLongestSubstring(String s) {
 ## 3. Два вказівники
 
 ### LC 125 — Valid Palindrome · Easy
-**Ідея:** `left` і `right` сходяться до центру, порівнюємо символи попарно. O(n) / O(1)
+**Ідея:** `left` і `right` сходяться до центру, порівнюємо
+символи попарно. O(n) / O(1)
 
 ```java
 public static boolean isPalindrome(String s) {
@@ -162,7 +172,8 @@ public static boolean isPalindrome(String s) {
 ---
 
 ### LC 11 — Container With Most Water · Medium
-**Ідея:** Рухаємо той вказівник, де стінка нижча — вона і обмежує об'єм, і є шанс знайти вищу. O(n) / O(1)
+**Ідея:** Рухаємо той вказівник, де стінка нижча — вона і обмежує
+об'єм, і є шанс знайти вищу. O(n) / O(1)
 
 ```java
 public static int maxArea(int[] height) {
@@ -181,7 +192,8 @@ public static int maxArea(int[] height) {
 ## 4. Стек
 
 ### LC 20 — Valid Parentheses · Easy
-**Ідея:** Відкриваюча дужка → push. Закриваюча → pop і перевіряємо пару. Наприкінці стек має бути порожнім. O(n) / O(n)
+**Ідея:** Відкриваюча дужка → push. Закриваюча → pop і перевіряємо
+пару. Наприкінці стек має бути порожнім. O(n) / O(n)
 
 ```java
 public static boolean isValid(String s) {
@@ -203,7 +215,8 @@ public static boolean isValid(String s) {
 ## 5. Бінарний пошук
 
 ### LC 704 — Binary Search · Easy
-**Ідея:** Ділимо вікно навпіл, відкидаємо половину де target немає. `mid = lo + (hi−lo)/2` захищає від overflow. O(log n) / O(1)
+**Ідея:** Ділимо вікно навпіл, відкидаємо половину де target немає.
+`mid = lo + (hi−lo)/2` захищає від overflow. O(log n) / O(1)
 
 ```java
 public static int search(int[] nums, int target) {
@@ -221,7 +234,9 @@ public static int search(int[] nums, int target) {
 ---
 
 ### LC 33 — Search in Rotated Sorted Array · Medium
-**Ідея:** Масив розрізаний і переставлений: `[4,5,6,7,0,1,2]`. Одна з половин завжди відсортована — визначаємо яка, перевіряємо чи target в ній, звужуємо вікно. O(log n) / O(1)
+**Ідея:** Масив розрізаний і переставлений: `[4,5,6,7,0,1,2]`.
+Одна з половин завжди відсортована — визначаємо яка, перевіряємо
+чи target в ній, звужуємо вікно. O(log n) / O(1)
 
 ```java
 public static int searchRotated(int[] nums, int target) {
@@ -247,7 +262,8 @@ public static int searchRotated(int[] nums, int target) {
 ## 6. Зв'язний список
 
 ### LC 206 — Reverse Linked List · Easy
-**Ідея:** Три вказівники `prev / curr / next`. Зберігаємо `next` до перезапису, розвертаємо стрілку, зсуваємось. O(n) / O(1)
+**Ідея:** Три вказівники `prev / curr / next`. Зберігаємо `next`
+до перезапису, розвертаємо стрілку, зсуваємось. O(n) / O(1)
 
 ```java
 public static Node reverse(Node head) {
@@ -265,7 +281,8 @@ public static Node reverse(Node head) {
 ---
 
 ### LC 21 — Merge Two Sorted Lists · Easy
-**Ідея:** Dummy-вузол як стартова точка. Завжди приєднуємо вузол з меншим значенням. Залишок одного зі списків чіпляємо цілком. O(n+m) / O(1)
+**Ідея:** Dummy-вузол як стартова точка. Завжди приєднуємо вузол
+з меншим значенням. Залишок чіпляємо цілком. O(n+m) / O(1)
 
 ```java
 public static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
@@ -283,7 +300,9 @@ public static ListNode mergeTwoLists(ListNode l1, ListNode l2) {
 ---
 
 ### LC 141 — Linked List Cycle · Easy
-**Ідея:** Floyd: `slow` (+1 крок), `fast` (+2 кроки). Якщо циклу немає — fast дійде до `null`. Якщо є — вони зустрінуться всередині циклу. O(n) / O(1)
+**Ідея:** Floyd: `slow` (+1 крок), `fast` (+2 кроки). Якщо циклу
+немає — fast дійде до `null`. Якщо є — зустрінуться всередині.
+O(n) / O(1)
 
 ```java
 public static boolean hasCycle(Node head) {
@@ -302,7 +321,8 @@ public static boolean hasCycle(Node head) {
 ## 7. Дерева
 
 ### LC 226 — Invert Binary Tree · Easy
-**Ідея:** Рекурсивно інвертуємо ліве і праве піддерева, потім міняємо їх місцями. O(n) / O(h)
+**Ідея:** Рекурсивно інвертуємо ліве і праве піддерева, потім
+міняємо їх місцями. O(n) / O(h)
 
 ```java
 public static TreeNode invertTree(TreeNode root) {
@@ -317,7 +337,8 @@ public static TreeNode invertTree(TreeNode root) {
 ---
 
 ### LC 104 — Maximum Depth of Binary Tree · Easy
-**Ідея:** `1 + max(глибина_ліво, глибина_право)`. Базовий випадок — `null` → 0. O(n) / O(h)
+**Ідея:** `1 + max(глибина_ліво, глибина_право)`.
+Базовий випадок — `null` → 0. O(n) / O(h)
 
 ```java
 public static int maxDepth(TreeNode root) {
@@ -329,7 +350,9 @@ public static int maxDepth(TreeNode root) {
 ---
 
 ### LC 102 — Binary Tree Level Order Traversal · Medium
-**Ідея:** BFS з чергою. Перед кожним рівнем фіксуємо `queue.size()` — це кількість вузлів на поточному рівні. Обробляємо рівно стільки вузлів, решта — вже наступний рівень. O(n) / O(n)
+**Ідея:** BFS з чергою. Перед кожним рівнем фіксуємо `queue.size()`
+— це кількість вузлів на поточному рівні. Обробляємо рівно стільки,
+решта — вже наступний рівень. O(n) / O(n)
 
 ```java
 public static List<List<Integer>> levelOrder(TreeNode root) {
@@ -357,7 +380,9 @@ public static List<List<Integer>> levelOrder(TreeNode root) {
 ## 8. Інтервали
 
 ### LC 56 — Merge Intervals · Medium
-**Ідея:** Сортуємо за початком. Жадібно: якщо наступний інтервал перетинається з `current` — розширюємо його кінець; ні — зберігаємо і беремо наступний. O(n log n) / O(n)
+**Ідея:** Сортуємо за початком. Жадібно: якщо наступний інтервал
+перетинається з `current` — розширюємо кінець; ні — зберігаємо
+і беремо наступний. O(n log n) / O(n)
 
 ```java
 public static int[][] merge(int[][] intervals) {
@@ -379,7 +404,8 @@ public static int[][] merge(int[][] intervals) {
 ## 9. Динамічне програмування
 
 ### LC 509 — Fibonacci · Easy
-**Ідея:** `Stream.iterate` з парою `[a, b]` → `[b, a+b]`. Функціональний стиль, пам'ять O(1). O(n) / O(1)
+**Ідея:** `Stream.iterate` з парою `[a, b]` → `[b, a+b]`.
+Функціональний стиль, пам'ять O(1). O(n) / O(1)
 
 ```java
 Stream.iterate(new long[]{0, 1}, f -> new long[]{f[1], f[0] + f[1]})
@@ -391,7 +417,9 @@ Stream.iterate(new long[]{0, 1}, f -> new long[]{f[1], f[0] + f[1]})
 ---
 
 ### LC 70 — Climbing Stairs · Easy
-**Ідея:** Щоб дістатись сходинки `n` — останній крок з `n−1` або `n−2`. Тобто `ways(n) = ways(n−1) + ways(n−2)` — Фібоначчі. O(n) / O(1)
+**Ідея:** Щоб дістатись сходинки `n` — останній крок з `n−1`
+або `n−2`. Тобто `ways(n) = ways(n−1) + ways(n−2)` — Фібоначчі.
+O(n) / O(1)
 
 ```java
 public static int climbStairs(int n) {
@@ -405,7 +433,9 @@ public static int climbStairs(int n) {
 ---
 
 ### LC 53 — Maximum Subarray (Kadane) · Medium
-**Ідея:** `current = max(nums[i], current + nums[i])`. Якщо накопичений "хвіст" від'ємний — починаємо новий підмасив з нуля. O(n) / O(1)
+**Ідея:** `current = max(nums[i], current + nums[i])`. Якщо
+накопичений "хвіст" від'ємний — починаємо новий підмасив.
+O(n) / O(1)
 
 ```java
 public static int maxSubArray(int[] nums) {
@@ -422,7 +452,9 @@ public static int maxSubArray(int[] nums) {
 ---
 
 ### LC 322 — Coin Change · Medium
-**Ідея:** `dp[i]` = мінімальна кількість монет для суми `i`. Заповнюємо від 0 до amount. `dp[0]=0`, решта = `amount+1` (умовна нескінченність). O(amount × |coins|) / O(amount)
+**Ідея:** `dp[i]` = мінімальна кількість монет для суми `i`.
+Заповнюємо від 0 до amount. `dp[0]=0`, решта = `amount+1`
+(умовна нескінченність). O(amount × |coins|) / O(amount)
 
 ```java
 public static int coinChange(int[] coins, int amount) {
@@ -442,7 +474,9 @@ public static int coinChange(int[] coins, int amount) {
 ## 10. Граф
 
 ### LC 200 — Number of Islands · Medium
-**Ідея:** Знайшли `'1'` — це новий острів, лічильник++. DFS "топить" весь острів (`'1'→'0'`), щоб не порахувати вдруге. O(m×n) / O(m×n)
+**Ідея:** Знайшли `'1'` — це новий острів, лічильник++.
+DFS "топить" весь острів (`'1'→'0'`), щоб не порахувати вдруге.
+O(m×n) / O(m×n)
 
 ```java
 public static int numIslands(char[][] grid) {
@@ -466,7 +500,9 @@ private static void dfs(char[][] grid, int r, int c) {
 ## 11. Heap (купа)
 
 ### LC 215 — Kth Largest Element · Medium
-**Ідея:** Min-heap розміром рівно `k`. Корінь = найменший з k найбільших = k-й найбільший. При `size > k` викидаємо мінімум. O(n log k) / O(k)
+**Ідея:** Min-heap розміром рівно `k`. Корінь = найменший з k
+найбільших = k-й найбільший. При `size > k` викидаємо мінімум.
+O(n log k) / O(k)
 
 ```java
 public static int findKthLargest(int[] nums, int k) {
@@ -484,7 +520,9 @@ public static int findKthLargest(int[] nums, int k) {
 ## 12. Design
 
 ### LC 146 — LRU Cache · Medium
-**Ідея:** HashMap для O(1) доступу за ключем + двозв'язний список для O(1) переміщення/видалення. Dummy `head`/`tail` спрощують операції на краях. O(1) get/put
+**Ідея:** HashMap для O(1) доступу за ключем + двозв'язний список
+для O(1) переміщення/видалення. Dummy `head`/`tail` спрощують
+операції на краях. O(1) get/put
 
 ```java
 class LruCache {
@@ -526,7 +564,8 @@ class LruCache {
 ---
 
 ### LC 14 — Longest Common Prefix · Easy
-**Ідея:** Перший рядок — кандидат на префікс. Вкорочуємо його справа доки кожен рядок не починається з нього. O(n×m) / O(1)
+**Ідея:** Перший рядок — кандидат на префікс. Вкорочуємо його
+справа доки кожен рядок не починається з нього. O(n×m) / O(1)
 
 ```java
 public static String longestCommonPrefix(String[] strs) {

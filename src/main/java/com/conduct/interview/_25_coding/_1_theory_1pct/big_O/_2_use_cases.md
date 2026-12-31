@@ -13,7 +13,7 @@
 | Algorithm | Average | Worst | Memory | Remember |
 |---|---|---|---|---|
 | Quick sort | O(n log n) | O(n²) | O(log n) | Fast in practice, not stable |
-| Merge sort | O(n log n) | O(n log n) | O(n) | Always predictable, stable, needs memory |
+| Merge sort | O(n log n) | O(n log n) | O(n) | Stable, predictable  |
 | Insertion sort | O(n²) | O(n²) | O(1) | O(n) if almost sorted |
 | Bubble sort | O(n²) | O(n²) | O(1) | Only for learning |
 

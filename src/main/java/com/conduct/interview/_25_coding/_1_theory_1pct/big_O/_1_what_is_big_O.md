@@ -1,21 +1,23 @@
 # Big O — What It Is
 
-**Big O shows how time or memory grows when the input (`n`) grows.** It is not milliseconds.
+**Big O shows how time or memory grows when the input (`n`) grows.**
+It is not milliseconds.
 
 - **Time complexity:** how many operations.
 - **Space complexity:** how much extra memory.
-- Often you trade one for the other: a `HashMap` uses more memory but makes search faster.
+- Often you trade one for the other: a `HashMap` uses more memory
+  but makes search faster.
 
 ## Which exist (fast → slow)
 
-| Big O | Name | In simple words | Example | Steps for n = 1000 |
-|---|---|---|---|---|
-| **O(1)** | Constant | Size does not matter | Array by index, `HashMap.get` (average) | 1 |
-| **O(log n)** | Logarithmic | Cut in half each step | Binary search | ~10 |
-| **O(n)** | Linear | Look at each element once | Find max, linear search | 1000 |
-| **O(n log n)** | Linearithmic | Good sorting | Merge sort, quick sort (average) | ~10 000 |
-| **O(n²)** | Quadratic | Compare each with each | Bubble sort, two nested loops | 1 000 000 |
-| **O(2ⁿ)** | Exponential | Each +1 doubles the work | Naive recursive Fibonacci | practically never ends |
+| Big O        | Name         | Simple words         | Example        | n=1000    |
+|--------------|--------------|----------------------|----------------|-----------|
+| **O(1)**     | Constant     | Size doesn't matter  | arr idx, HashMap| 1        |
+| **O(log n)** | Logarithmic  | Cut in half each step| Binary search  | ~10       |
+| **O(n)**     | Linear       | Each element once    | Find max       | 1 000     |
+| **O(n logn)**| Linearithmic | Good sorting         | Merge/quick    | ~10 000   |
+| **O(n²)**    | Quadratic    | Compare each w/ each | Bubble sort    | 1 000 000 |
+| **O(2ⁿ)**   | Exponential  | +1 doubles the work  | Naive Fibonacci| never     |
 
 ## How to count
 
