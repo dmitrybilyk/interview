@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._4_arrays.missing_number_impl;
+package com.conduct.interview._25_coding._4_arrays_16pct.missing_number_impl;
 
 // LC 268 — Missing Number
 // Задача: у масиві n різних чисел з діапазону [0..n], одного бракує — знайти його

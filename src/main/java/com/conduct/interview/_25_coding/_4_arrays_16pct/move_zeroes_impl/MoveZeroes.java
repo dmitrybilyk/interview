@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._4_arrays.move_zeroes_impl;
+package com.conduct.interview._25_coding._4_arrays_16pct.move_zeroes_impl;
 
 import java.util.Arrays;
 

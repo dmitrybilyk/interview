@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._4_arrays.product_except_self_impl;
+package com.conduct.interview._25_coding._4_arrays_16pct.product_except_self_impl;
 
 import java.util.Arrays;
 
