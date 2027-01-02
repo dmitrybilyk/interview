@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._5_hashing.group_anagrams_impl;
+package com.conduct.interview._25_coding._5_hashing_24pct.group_anagrams_impl;
 
 import java.util.*;
 
@@ -16,6 +16,7 @@ public class GroupAnagrams {
             String key = new String(chars);
             // сам char[] ключем бути не може: масиви не перевизначають equals/hashCode
             groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);
+//            groups.computeIfAbsent(key, k -> new ArrayList<>());
         }
         return new ArrayList<>(groups.values());
     }

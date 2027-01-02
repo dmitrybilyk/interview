@@ -1,4 +1,4 @@
-package com.conduct.interview._25_coding._3_sorting_5pct.bubble_sort;
+package com.conduct.interview._25_coding._3_sorting_5pct.bubble_sort_impl;
 
 public class BubbleSortCheck {
 
